@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Plan de Entrenamiento para la Maratón CAF 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+        .container {
+            max-width: 800px;
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .header {
+            background-color: #1c64f2;
+            color: #ffffff;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            text-align: center;
+        }
+        .date-container {
+            display: inline-flex;
+            align-items: center;
+            background-color: #e2e8f0;
+            color: #334155;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+        .date-container .fas {
+            color: #1c64f2;
+            margin-right: 0.5rem;
+        }
+        h1, h2, h3 {
+            font-weight: 700;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 0.5rem;
+        }
+        .details-container {
+            display: none;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+        }
+        .details-container.show {
+            display: block;
+        }
+        .icon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem;
+            border-radius: 9999px;
+            background-color: #f3f4f6;
+            color: #4b5563;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            transition: background-color 0.3s ease;
+        }
+        .icon-btn:hover {
+            background-color: #e5e7eb;
+        }
+        .sub-details-container {
+            display: none;
+            padding-top: 1rem;
+        }
+        .sub-details-container.show {
+            display: block;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+    <div class="container mx-auto space-y-8">
+        <header class="header">
+            <h1 class="text-3xl sm:text-4xl">Mi Plan de Entrenamiento para la Maratón CAF 2026</h1>
+            <p class="mt-2 text-lg">Fecha: 8 de febrero de 2026</p>
+        </header>
+
+        <main class="space-y-8">
+            <!-- Sección de Recuperación -->
+            <section id="fase1" class="card">
+                <div onclick="toggleDetails('fase1-details')">
+                    <h2 class="text-2xl sm:text-3xl text-center mb-2 text-sky-700">Fase 1: Recuperación Activa</h2>
+                    <p class="mb-4 text-center text-gray-600">
+                        <span class="date-container">
+                            <i class="fas fa-calendar-alt"></i>
+                            Hasta el 22 de septiembre de 2025
+                        </span>
+                    </p>
+                </div>
+                <div class="flex justify-center space-x-4 mt-4">
+                    <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase1-details-running')">
+                        <i class="fas fa-running text-xl"></i>
+                    </button>
+                    <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase1-details-strength')">
+                        <i class="fas fa-dumbbell text-xl"></i>
+                    </button>
+                    <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase1-details-food')">
+                        <i class="fas fa-carrot text-xl"></i>
+                    </button>
+                    <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase1-details-sleep')">
+                        <i class="fas fa-bed text-xl"></i>
+                    </button>
+                    <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase1-details-fun')">
+                        <i class="fas fa-gamepad text-xl"></i>
+                    </button>
+                </div>
+                <div class="details-container" id="fase1-details">
+                    <h3 class="text-xl font-semibold mb-2">Detalles Específicos:</h3>
+                    <p class="text-sm text-red-500 mb-4"><strong>Nota:</strong> Esta fase es crucial para tu recuperación. No la subestimes. La sobrecarga muscular y los calambres son una señal de que tu cuerpo necesita un descanso serio.</p>
+                </div>
+                <div class="details-container" id="fase1-details-running">
+                    <h4 class="text-lg font-semibold mb-2">Entrenamiento de Carrera:</h4>
+                    <p class="text-gray-700"><strong>0 km.</strong> No corras. Tu cuerpo se está reparando a nivel celular.</p>
+                    <h4 class="text-lg font-semibold mt-4 mb-2">Actividad y Estiramientos Específicos:</h4>
+                    <ul class="list-disc list-inside mt-2 text-gray-700">
+                        <li><strong>Caminatas diarias:</strong> 20-30 minutos a ritmo muy suave.</li>
+                        <li><strong>Estiramientos de gemelos:</strong> 3 series de 30 segundos por pierna. Apóyate en una pared con la pierna extendida hacia atrás.</li>
+                        <li><strong>Estiramiento de cuádriceps:</strong> 3 series de 30 segundos por pierna. Sostente de una pared y lleva tu talón hacia el glúteo.</li>
+                        <li><strong>Estiramiento de isquiotibiales:</strong> 3 series de 30 segundos por pierna. Siéntate en el suelo con una pierna estirada y la otra doblada, inclínate hacia adelante desde las caderas.</li>
+                        <li><strong>Movilidad de caderas y tobillos:</strong> Círculos de cadera y tobillo (3 series de 10 repeticiones por lado).</li>
+                    </ul>
+                </div>
+                <div class="details-container" id="fase1-details-strength">
+                    <h4 class="text-lg font-semibold mb-2">Fuerza (opcional y muy suave):</h4>
+                    <ul class="list-disc list-inside mt-2 text-gray-700">
+                        <li><strong>Sentadillas sin peso:</strong> 3 series de 10 repeticiones.</li>
+                        <li><strong>Elevaciones de talones:</strong> 3 series de 15 repeticiones.</li>
+                        <li><strong>Planchas frontales:</strong> 3 series de 20 segundos.</li>
+                    </ul>
+                </div>
+                <div class="details-container" id="fase1-details-food">
+                    <h4 class="text-lg font-semibold mb-2">Nutrición: Plan de Meal Prep</h4>
+                    <p class="text-gray-700">El objetivo es recuperar tus reservas de energía y reparar el tejido muscular. Cocina el lunes para tener comidas nutritivas y listas toda la semana.</p>
+                    <div class="flex flex-wrap justify-center space-x-2 mt-4">
+                        <button class="icon-btn text-sm px-4" onclick="event.stopPropagation(); toggleSpecific('fase1-details-food-semanas')">Plan Semanal</button>
+                        <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase1-details-food-desayuno')">Desayuno</button>
+                        <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase1-details-food-cena')">Cena</button>
+                    </div>
+                    <div class="sub-details-container" id="fase1-details-food-semanas">
+                        <h5 class="font-bold mt-4 mb-2">Opciones de Meal Prep para 2 personas (para 7 días):</h5>
+                        <p class="text-gray-700">Para tus recetas, utiliza aproximadamente una cebolla mediana y un pimiento mediano por cada kilogramo de proteína.</p>
+                        <ul class="list-disc list-inside mt-2 text-gray-700">
+                            <li>
+                                <p class="font-bold"><strong>Semana 1:</strong></p>
+                                <p><strong>Proteínas:</strong> 1 kg de pechuga de pollo en filetes a la plancha y 1 kg de carne molida guisada con vegetales. </p>
+                                <p><strong>Carbohidratos:</strong> Una olla de arroz blanco y una de patatas sancochadas. </p>
+                            </li>
+                            <li class="mt-4">
+                                <p class="font-bold"><strong>Semana 2:</strong></p>
+                                <p><strong>Proteínas:</strong> 1 kg de pollo en cubos salteado con vegetales y 1 kg de carne guisada con granos como lentejas o frijoles.</p>
+                                <p><strong>Carbohidratos:</strong> Una olla de pasta y otra de arroz. </p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="sub-details-container" id="fase1-details-food-desayuno">
+                        <h5 class="font-bold mt-4 mb-2">Opciones de Desayuno:</h5>
+                        <ul class="list-disc list-inside mt-2 text-gray-700">
+                            <li>
+                                <p class="font-bold"><strong>Arepa con huevo:</strong></p>
+                                <p class="text-sm">Una arepa asada rellena con huevo revuelto y un poco de aguacate. </p>
+                            </li>
+                            <li>
+                                <p class="font-bold"><strong>Pan tostado con aguacate:</strong></p>
+                                <p class="text-sm">2 rebanadas de pan tostado con aguacate machacado, sal y pimienta.</p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="sub-details-container" id="fase1-details-food-cena">
+                        <h5 class="font-bold mt-4 mb-2">Opciones de Cena:</h5>
+                        <ul class="list-disc list-inside mt-2 text-gray-700">
+                            <li>
+                                <p class="font-bold"><strong>Huevo frito con arroz:</strong></p>
+                                <p class="text-sm">Un par de huevos fritos acompañados de una porción pequeña de arroz y una ensalada verde rápida.</p>
+                            </li>
+                            <li>
+                                <p class="font-bold"><strong>Sopa rápida:</strong></p>
+                                <p class="text-sm">Prepara una sopa ligera con vegetales y fideos. Es fácil de calentar y muy reconfortante.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="details-container" id="fase1-details-sleep">
+                    <h4 class="text-lg font-semibold mb-2">Recuperación y Sueño:</h4>
+                    <p class="text-gray-700"><strong>Sueño:</strong> 8-9 horas diarias. El sueño es la mejor herramienta de recuperación.</p>
+                    <p class="text-gray-700"><strong>Días de descanso:</strong> Todos los días de esta fase son de recuperación activa, sin correr. <br><strong>Baños:</strong> Puedes tomar baños tibios con sales de Epsom para ayudar a relajar los músculos. <br><strong>Hidratación:</strong> Bebe mucha agua durante todo el día.</p>
+                </div>
+                 <div class="details-container" id="fase1-details-fun">
+                    <h4 class="text-lg font-semibold mb-2">Diversión y Relajación:</h4>
+                    <p class="text-gray-700"><strong>Actividades recreativas:</strong> En esta fase, tu enfoque es el descanso. Si juegas algo de raqueta, que sea muy suave y sin presión competitiva, <strong>no más de 1 vez por semana</strong> para no sobrecargar el cuerpo. Puedes utilizar este tiempo para la movilidad o estiramientos.</p>
+                    <p class="text-gray-700 mt-4"><strong>Dieta y Alcohol:</strong> El objetivo principal es la recuperación. Evita el alcohol para que tu cuerpo se regenere. En esta fase, el plan de comidas es clave. Puedes tener hasta <strong>2 comidas libres a la semana</strong> para darte un gusto, pero no más.</p>
+                </div>
+            </section>
+
+            <!-- Sección de Reintroducción Gradual -->
+            <section id="fase2" class="card">
+                <div onclick="toggleDetails('fase2-details')">
+                    <h2 class="text-2xl sm:text-3xl text-center mb-2 text-sky-700">Fase 2: Reintroducción Gradual</h2>
+                    <p class="mb-4 text-center text-gray-600">
+                        <span class="date-container">
+                            <i class="fas fa-calendar-alt"></i>
+                            Del 23 de septiembre al 13 de octubre de 2025
+                        </span>
+                    </p>
+                </div>
+                <div class="flex justify-center space-x-4 mt-4">
+                    <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase2-details-running')">
+                        <i class="fas fa-running text-xl"></i>
+                    </button>
+                    <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase2-details-strength')">
+                        <i class="fas fa-dumbbell text-xl"></i>
+                    </button>
+                    <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase2-details-food')">
+                        <i class="fas fa-carrot text-xl"></i>
+                    </button>
+                    <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase2-details-sleep')">
+                        <i class="fas fa-bed text-xl"></i>
+                    </button>
+                    <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase2-details-fun')">
+                        <i class="fas fa-gamepad text-xl"></i>
+                    </button>
+                </div>
+                <div class="details-container" id="fase2-details">
+                    <h3 class="text-xl font-semibold mb-2">Detalles Específicos:</h3>
+                </div>
+                <div class="details-container" id="fase2-details-running">
+                    <h4 class="text-lg font-semibold mb-2">Entrenamiento de Carrera:</h4>
+                    <ul class="list-disc list-inside mt-2 text-gray-700">
+                        <li><strong>Semana 1:</strong> 3 trotes de 20-25 minutos a ritmo conversacional.</li>
+                        <li><strong>Semana 2:</strong> 3 trotes de 25-30 minutos a ritmo conversacional.</li>
+                        <li><strong>Semana 3:</strong> 3-4 trotes de 30-35 minutos a ritmo conversacional.</li>
+                    </ul>
+                </div>
+                <div class="details-container" id="fase2-details-strength">
+                    <h4 class="text-lg font-semibold mb-2">Ejercicios de Fuerza (ligero):</h4>
+                    <p class="text-gray-700">Puedes empezar a ir al gimnasio para estas sesiones, o seguir en casa con tus pesitas de 10 kgs y tu peso corporal. Realiza 2 sesiones por semana. No te excedas con el peso.</p>
+                    <ul class="list-disc list-inside mt-2 text-gray-700">
+                        <li><strong>Sentadillas:</strong> 3 series de 10-12 repeticiones.</li>
+                        <li><strong>Zancadas:</strong> 3 series de 10 repeticiones por pierna.</li>
+                        <li><strong>Peso muerto rumano:</strong> 3 series de 10-12 repeticiones.</li>
+                        <li><strong>Barras con agarre asistido:</strong> 3 series hasta el fallo.</li>
+                    </ul>
+                </div>
+                <div class="details-container" id="fase2-details-food">
+                    <h4 class="text-lg font-semibold mb-2">Nutrición: Plan de Meal Prep</h4>
+                    <p class="text-gray-700">El objetivo es aportar energía para tus entrenamientos y seguir reparando los tejidos musculares.</p>
+                    <div class="flex flex-wrap justify-center space-x-2 mt-4">
+                        <button class="icon-btn text-sm px-4" onclick="event.stopPropagation(); toggleSpecific('fase2-details-food-semanas')">Plan Semanal</button>
+                        <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase2-details-food-desayuno')">Desayuno</button>
+                        <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase2-details-food-cena')">Cena</button>
+                    </div>
+                    <div class="sub-details-container" id="fase2-details-food-semanas">
+                        <h5 class="font-bold mt-4 mb-2">Opciones de Meal Prep para 2 personas (para 7 días):</h5>
+                        <p class="text-gray-700">Para tus recetas, utiliza aproximadamente una cebolla mediana y un pimiento mediano por cada kilogramo de proteína.</p>
+                        <ul class="list-disc list-inside mt-2 text-gray-700">
+                            <li>
+                                <p class="font-bold"><strong>Semana 1:</strong></p>
+                                <p><strong>Proteínas:</strong> Pollo al horno con especias y carne guisada con vegetales.</p>
+                                <p><strong>Carbohidratos:</strong> Pasta y arroz. </p>
+                            </li>
+                            <li class="mt-4">
+                                <p class="font-bold"><strong>Semana 2:</strong></p>
+                                <p><strong>Proteínas:</strong> Carne de res en cubos salteada con cebolla y pimientos, y pollo en filete a la plancha. </p>
+                                <p><strong>Carbohidratos:</strong> Arroz y patatas sancochadas. </p>
+                            </li>
+                            <li class="mt-4">
+                                <p class="font-bold"><strong>Semana 3:</strong></p>
+                                <p><strong>Proteínas:</strong> Pollo en cubos con salsa de tomate y carne molida guisada.</p>
+                                <p><strong>Carbohidratos:</strong> Pasta y arroz. </p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="sub-details-container" id="fase2-details-food-desayuno">
+                        <h5 class="font-bold mt-4 mb-2">Opciones de Desayuno:</h5>
+                        <ul class="list-disc list-inside mt-2 text-gray-700">
+                            <li>
+                                <p class="font-bold"><strong>Arepa con huevo:</strong></p>
+                                <p class="text-sm">Una arepa asada rellena con huevo revuelto y un poco de aguacate. </p>
+                            </li>
+                            <li>
+                                <p class="font-bold"><strong>Pan tostado con aguacate:</strong></p>
+                                <p class="text-sm">2 rebanadas de pan tostado con aguacate machacado, sal y pimienta.</p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="sub-details-container" id="fase2-details-food-cena">
+                        <h5 class="font-bold mt-4 mb-2">Opciones de Cena:</h5>
+                        <ul class="list-disc list-inside mt-2 text-gray-700">
+                            <li>
+                                <p class="font-bold"><strong>Huevo frito con arroz:</strong></p>
+                                <p class="text-sm">Un par de huevos fritos acompañados de una porción pequeña de arroz y una ensalada verde rápida.</p>
+                            </li>
+                            <li>
+                                <p class="font-bold"><strong>Sopa rápida:</strong></p>
+                                <p class="text-sm">Prepara una sopa ligera con vegetales y fideos. Es fácil de calentar y muy nutritiva.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="details-container" id="fase2-details-sleep">
+                    <h4 class="text-lg font-semibold mb-2">Recuperación y Sueño:</h4>
+                    <p class="text-gray-700"><strong>Sueño:</strong> 8 horas diarias.</p>
+                    <p class="text-gray-700"><strong>Días de descanso:</strong> 3-4 días a la semana sin correr. </p>
+                </div>
+                 <div class="details-container" id="fase2-details-fun">
+                    <h4 class="text-lg font-semibold mb-2">Diversión y Relajación:</h4>
+                    <p class="text-gray-700"><strong>Entrenamiento cruzado:</strong> Puedes jugar pickleball, padel o ping-pong <strong>1-2 veces por semana</strong>. Inicia con sesiones de 30-45 minutos. Estas actividades te ayudan a trabajar la agilidad y coordinación sin el impacto de correr.</p>
+                    <p class="text-gray-700 mt-4"><strong>Dieta y Alcohol:</strong> En esta fase de reintroducción, puedes tener hasta <strong>2 comidas libres a la semana</strong> para darte un gusto. Si decides consumir alcohol, hazlo con moderación y evita hacerlo el día antes de un entrenamiento de carrera.</p>
+                    <p class="text-gray-700 mt-4"><strong>Sueño:</strong> Es vital dormir 8 horas, pero si un día te desvelas por una salida, no te preocupes. Lo importante es que la mayoría de los días cumplas con tus horas para que tu cuerpo se recupere.</p>
+                </div>
+            </section>
+
+            <!-- Sección de Construcción de Base -->
+            <section id="fase3" class="card">
+                <div onclick="toggleDetails('fase3-details')">
+                    <h2 class="text-2xl sm:text-3xl text-center mb-2 text-sky-700">Fase 3: Construcción de Base</h2>
+                    <p class="mb-4 text-center text-gray-600">
+                        <span class="date-container">
+                            <i class="fas fa-calendar-alt"></i>
+                            Del 14 de octubre al 8 de diciembre de 2025
+                        </span>
+                    </p>
+                </div>
+                <div class="flex justify-center space-x-4 mt-4">
+                    <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase3-details-running')">
+                        <i class="fas fa-running text-xl"></i>
+                    </button>
+                    <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase3-details-strength')">
+                        <i class="fas fa-dumbbell text-xl"></i>
+                    </button>
+                    <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase3-details-food')">
+                        <i class="fas fa-carrot text-xl"></i>
+                    </button>
+                    <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase3-details-sleep')">
+                        <i class="fas fa-bed text-xl"></i>
+                    </button>
+                    <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase3-details-fun')">
+                        <i class="fas fa-gamepad text-xl"></i>
+                    </button>
+                </div>
+                <div class="details-container" id="fase3-details">
+                    <h3 class="text-xl font-semibold mb-2">Detalles Específicos:</h3>
+                </div>
+                <div class="details-container" id="fase3-details-running">
+                    <h4 class="text-lg font-semibold mb-2">Entrenamiento de Carrera:</h4>
+                    <ul class="list-disc list-inside mt-2 text-gray-700">
+                        <li><strong>Rodaje largo:</strong> Aumenta la distancia gradualmente. Comienza con 60 minutos y aumenta 10-15 minutos cada semana.</li>
+                        <li><strong>Rodajes cortos:</strong> 3 sesiones semanales de 45-60 minutos a ritmo de trote.</li>
+                        <li><strong>Alargadas:</strong> 6-8 repeticiones de 100 metros al 80-90% de tu velocidad máxima al final de un trote corto, 1 vez por semana.</li>
+                    </ul>
+                </div>
+                <div class="details-container" id="fase3-details-strength">
+                    <h4 class="text-lg font-semibold mb-2">Ejercicios de Fuerza:</h4>
+                    <p class="text-gray-700">Ahora que te inscribiste en el gimnasio, realiza 2 sesiones por semana. Aumenta la intensidad progresivamente.</p>
+                    <ul class="list-disc list-inside mt-2 text-gray-700">
+                        <li><strong>Sentadillas con barra:</strong> 3 series de 8-10 repeticiones.</li>
+                        <li><strong>Peso muerto rumano con barra:</strong> 3 series de 8-10 repeticiones.</li>
+                        <li><strong>Press de banca con barra:</strong> 3 series de 8-10 repeticiones.</li>
+                        <li><strong>Barras con peso corporal:</strong> 3 series hasta el fallo.</li>
+                    </ul>
+                </div>
+                <div class="details-container" id="fase3-details-food">
+                    <h4 class="text-lg font-semibold mb-2">Nutrición: Plan de Meal Prep</h4>
+                    <p class="text-gray-700">En esta fase, tus entrenamientos son más intensos, por lo que necesitas más energía. Prioriza carbohidratos para alimentar tus rodajes largos.</p>
+                    <div class="flex flex-wrap justify-center space-x-2 mt-4">
+                        <button class="icon-btn text-sm px-4" onclick="event.stopPropagation(); toggleSpecific('fase3-details-food-semanas')">Plan Semanal</button>
+                        <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase3-details-food-desayuno')">Desayuno</button>
+                        <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase3-details-food-cena')">Cena</button>
+                    </div>
+                    <div class="sub-details-container" id="fase3-details-food-semanas">
+                        <h5 class="font-bold mt-4 mb-2">Opciones de Meal Prep para 2 personas (para 7 días):</h5>
+                        <p class="text-gray-700">Para tus recetas, utiliza aproximadamente una cebolla mediana y un pimiento mediano por cada kilogramo de proteína.</p>
+                        <ul class="list-disc list-inside mt-2 text-gray-700">
+                            <li>
+                                <p class="font-bold"><strong>Semana 1:</strong></p>
+                                <p><strong>Proteínas:</strong> Carne guisada y albóndigas de pollo o res en salsa de tomate. </p>
+                                <p><strong>Carbohidratos:</strong> Arroz blanco y patatas al vapor. </p>
+                            </li>
+                            <li class="mt-4">
+                                <p class="font-bold"><strong>Semana 2:</strong></p>
+                                <p><strong>Proteínas:</strong> Filetes de pollo a la plancha y carne de res en tiras salteada con cebolla y pimientos. </p>
+                                <p><strong>Carbohidratos:</strong> Pasta y arroz. </p>
+                            </li>
+                             <li class="mt-4">
+                                <p class="font-bold"><strong>Semana 3:</strong></p>
+                                <p><strong>Proteínas:</strong> Pollo al horno y carne guisada con granos como frijoles negros. </p>
+                                <p><strong>Carbohidratos:</strong> Arroz blanco y patatas al vapor. </p>
+                            </li>
+                            <li class="mt-4">
+                                <p class="font-bold"><strong>Semana 4:</strong></p>
+                                <p><strong>Proteínas:</strong> Albóndigas de pollo o res y filetes de carne de res en salsa.</p>
+                                <p><strong>Carbohidratos:</strong> Pasta y arroz. </p>
+                            </li>
+                            <li class="mt-4">
+                                <p class="font-bold"><strong>Semana 5:</strong></p>
+                                <p><strong>Proteínas:</strong> Pollo en cubos salteado con vegetales y carne molida guisada.</p>
+                                <p><strong>Carbohidratos:</strong> Arroz y patatas al vapor.</p>
+                            </li>
+                             <li class="mt-4">
+                                <p class="font-bold"><strong>Semana 6:</strong></p>
+                                <p><strong>Proteínas:</strong> Filetes de pollo a la plancha y carne de res en tiras guisada.</p>
+                                <p><strong>Carbohidratos:</strong> Pasta con salsa de tomate y arroz. </p>
+                            </li>
+                             <li class="mt-4">
+                                <p class="font-bold"><strong>Semana 7:</strong></p>
+                                <p><strong>Proteínas:</strong> Pollo en cubos salteado con vegetales y albóndigas de pollo o res. </p>
+                                <p><strong>Carbohidratos:</strong> Patatas al vapor y arroz blanco. </p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="sub-details-container" id="fase3-details-food-desayuno">
+                        <h5 class="font-bold mt-4 mb-2">Opciones de Desayuno:</h5>
+                        <ul class="list-disc list-inside mt-2 text-gray-700">
+                            <li>
+                                <p class="font-bold"><strong>Arepa con queso y huevo:</strong></p>
+                                <p class="text-sm">Una arepa asada rellena con queso y huevo revuelto.</p>
+                            </li>
+                            <li>
+                                <p class="font-bold"><strong>Pan con mantequilla de maní:</strong></p>
+                                <p class="text-sm">Tostadas de pan con mantequilla de maní para un extra de proteína y grasa saludable.</p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="sub-details-container" id="fase3-details-food-cena">
+                        <h5 class="font-bold mt-4 mb-2">Opciones de Cena:</h5>
+                        <ul class="list-disc list-inside mt-2 text-gray-700">
+                            <li>
+                                <p class="font-bold"><strong>Pasta con salsa rápida:</strong></p>
+                                <p class="text-sm">Una porción de pasta con una salsa de tomate lista y queso rallado.</p>
+                            </li>
+                            <li>
+                                <p class="font-bold"><strong>Arroz con huevo y salchichas:</strong></p>
+                                <p class="text-sm">Arroz blanco con huevos fritos o revueltos y salchichas. Es una comida rápida y alta en energía.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="details-container" id="fase3-details-sleep">
+                    <h4 class="text-lg font-semibold mb-2">Recuperación y Sueño:</h4>
+                    <p class="text-gray-700"><strong>Sueño:</strong> 7-8 horas diarias.</p>
+                    <p class="text-gray-700"><strong>Días de descanso:</strong> 2-3 días a la semana sin correr. </p>
+                </div>
+                 <div class="details-container" id="fase3-details-fun">
+                    <h4 class="text-lg font-semibold mb-2">Diversión y Relajación:</h4>
+                    <p class="text-gray-700"><strong>Entrenamiento cruzado:</strong> Puedes jugar pickleball, padel o ping-pong <strong>1-2 veces por semana</strong>. <br><strong>Recomendación:</strong> en esta fase, el enfoque es la construcción de base. Juega de forma recreativa y no competitiva para evitar la fatiga y el riesgo de lesiones.</p>
+                    <p class="text-gray-700 mt-4"><strong>Dieta y Alcohol:</strong> Tu cuerpo necesita energía para el entrenamiento. El alcohol interfiere con la recuperación. Mantén tu consumo de alcohol al mínimo, tal vez <strong>1 trago ocasional</strong>, y evita beber en los días previos a un entrenamiento largo o de alta intensidad. Puedes tener hasta <strong>2 comidas libres a la semana</strong>.</p>
+                    <p class="text-gray-700 mt-4"><strong>Sueño:</strong> Dormir es vital para la recuperación. Si un día no logras dormir las horas completas, no te preocupes, pero procura compensarlo los días siguientes. La consistencia es clave.</p>
+                </div>
+            </section>
+
+            <!-- Sección Específica de Maratón -->
+            <section id="fase4" class="card">
+                <div onclick="toggleDetails('fase4-details')">
+                    <h2 class="text-2xl sm:text-3xl text-center mb-2 text-sky-700">Fase 4: Específica de Maratón</h2>
+                    <p class="mb-4 text-center text-gray-600">
+                        <span class="date-container">
+                            <i class="fas fa-calendar-alt"></i>
+                            Del 9 de diciembre de 2025 al 2 de febrero de 2026
+                        </span>
+                    </p>
+                </div>
+                <div class="flex justify-center space-x-4 mt-4">
+                    <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase4-details-running')">
+                        <i class="fas fa-running text-xl"></i>
+                    </button>
+                    <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase4-details-strength')">
+                        <i class="fas fa-dumbbell text-xl"></i>
+                    </button>
+                    <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase4-details-food')">
+                        <i class="fas fa-carrot text-xl"></i>
+                    </button>
+                    <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase4-details-sleep')">
+                        <i class="fas fa-bed text-xl"></i>
+                    </button>
+                    <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase4-details-fun')">
+                        <i class="fas fa-gamepad text-xl"></i>
+                    </button>
+                </div>
+                <div class="details-container" id="fase4-details">
+                    <h3 class="text-xl font-semibold mb-2">Detalles Específicos:</h3>
+                </div>
+                <div class="details-container" id="fase4-details-running">
+                    <h4 class="text-lg font-semibold mb-2">Entrenamiento de Carrera:</h4>
+                    <p class="text-gray-700">En esta fase tu entrenamiento es muy específico y el volumen es alto. <br><strong>Rodajes largos:</strong> alcanzarás distancias de hasta 30-35 km. <br><strong>Ritmo de maratón:</strong> corre tramos de 8-12 km a tu ritmo objetivo. <br><strong>Tapering:</strong> en las últimas 2-3 semanas, el volumen se reducirá drásticamente (60% y luego 40%) para que llegues a la carrera descansado.</p>
+                </div>
+                <div class="details-container" id="fase4-details-strength">
+                    <h4 class="text-lg font-semibold mb-2">Ejercicios de Fuerza:</h4>
+                    <p class="text-gray-700">Reduce la intensidad y el volumen para evitar la fatiga. Realiza 1 sesión por semana, enfocada en mantener la fuerza.</p>
+                    <ul class="list-disc list-inside mt-2 text-gray-700">
+                        <li><strong>Sentadillas con peso corporal:</strong> 2 series de 15 repeticiones.</li>
+                        <li><strong>Zancadas sin peso:</strong> 2 series de 10 repeticiones por pierna.</li>
+                        <li><strong>Planchas:</strong> 2 series de 30-45 segundos.</li>
+                    </ul>
+                </div>
+                <div class="details-container" id="fase4-details-food">
+                    <h4 class="text-lg font-semibold mb-2">Nutrición: Plan de Meal Prep</h4>
+                    <p class="text-gray-700">La ingesta calórica debe ser alta para alimentar tus entrenamientos. La carga de carbohidratos es fundamental.</p>
+                    <div class="flex flex-wrap justify-center space-x-2 mt-4">
+                        <button class="icon-btn text-sm px-4" onclick="event.stopPropagation(); toggleSpecific('fase4-details-food-semanas')">Plan Semanal</button>
+                        <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase4-details-food-desayuno')">Desayuno</button>
+                        <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase4-details-food-cena')">Cena</button>
+                    </div>
+                    <div class="sub-details-container" id="fase4-details-food-semanas">
+                        <h5 class="font-bold mt-4 mb-2">Opciones de Meal Prep para 2 personas (para 7 días):</h5>
+                        <p class="text-gray-700">Para tus recetas, utiliza aproximadamente una cebolla mediana y un pimiento mediano por cada kilogramo de proteína.</p>
+                        <ul class="list-disc list-inside mt-2 text-gray-700">
+                            <li>
+                                <p class="font-bold"><strong>Semana 1:</strong></p>
+                                <p><strong>Proteínas:</strong> Pollo en cubos salteado con vegetales y carne de res en tiras guisada. </p>
+                                <p><strong>Carbohidratos:</strong> Arroz blanco y pasta. </p>
+                            </li>
+                            <li class="mt-4">
+                                <p class="font-bold"><strong>Semana 2:</strong></p>
+                                <p><strong>Proteínas:</strong> Albóndigas de pollo o res en salsa de tomate y filetes de carne de res a la plancha. </p>
+                                <p><strong>Carbohidratos:</strong> Pasta y arroz. </p>
+                            </li>
+                             <li class="mt-4">
+                                <p class="font-bold"><strong>Semana 3:</strong></p>
+                                <p><strong>Proteínas:</strong> Pollo al horno y carne guisada. </p>
+                                <p><strong>Carbohidratos:</strong> Patatas al vapor y arroz. </p>
+                            </li>
+                            <li class="mt-4">
+                                <p class="font-bold"><strong>Semana 4:</strong></p>
+                                <p><strong>Proteínas:</strong> Pollo en cubos salteado con vegetales y carne molida guisada. </p>
+                                <p><strong>Carbohidratos:</strong> Arroz y pasta. </p>
+                            </li>
+                            <li class="mt-4">
+                                <p class="font-bold"><strong>Semana 5:</strong></p>
+                                <p><strong>Proteínas:</strong> Filetes de pollo a la plancha y carne guisada. </p>
+                                <p><strong>Carbohidratos:</strong> Patatas al vapor y arroz. </p>
+                            </li>
+                             <li class="mt-4">
+                                <p class="font-bold"><strong>Semana 6:</strong></p>
+                                <p><strong>Proteínas:</strong> Pollo en cubos en salsa de tomate y carne de res en tiras salteada con vegetales. </p>
+                                <p><strong>Carbohidratos:</strong> Pasta y arroz. </p>
+                            </li>
+                             <li class="mt-4">
+                                <p class="font-bold"><strong>Semana 7:</strong></p>
+                                <p><strong>Proteínas:</strong> Albóndigas de pollo o res en salsa y filetes de pollo a la plancha. </p>
+                                <p><strong>Carbohidratos:</strong> Arroz y patatas al vapor. </p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="sub-details-container" id="fase4-details-food-desayuno">
+                        <h5 class="font-bold mt-4 mb-2">Opciones de Desayuno:</h5>
+                        <ul class="list-disc list-inside mt-2 text-gray-700">
+                            <li>
+                                <p class="font-bold"><strong>Arepa con queso y huevo:</strong></p>
+                                <p class="text-sm">Una arepa asada con queso, o rellena con huevo revuelto. </p>
+                            </li>
+                            <li>
+                                <p class="font-bold"><strong>Pan tostado con aguacate:</strong></p>
+                                <p class="text-sm">2 rebanadas de pan tostado con aguacate machacado y un huevo frito encima.</p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="sub-details-container" id="fase4-details-food-cena">
+                        <h5 class="font-bold mt-4 mb-2">Opciones de Cena:</h5>
+                        <ul class="list-disc list-inside mt-2 text-gray-700">
+                            <li>
+                                <p class="font-bold"><strong>Pasta con salsa rápida:</strong></p>
+                                <p class="text-sm">Una porción de pasta con una salsa de tomate lista y un poco de pollo desmenuzado del meal prep.</p>
+                            </li>
+                            <li>
+                                <p class="font-bold"><strong>Arroz con huevo:</strong></p>
+                                <p class="text-sm">Arroz blanco con huevos fritos o revueltos y una porción de proteína sobrante.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="details-container" id="fase4-details-sleep">
+                    <h4 class="text-lg font-semibold mb-2">Recuperación y Sueño:</h4>
+                    <p class="text-gray-700"><strong>Sueño:</strong> 7-8 horas diarias.</p>
+                </div>
+                 <div class="details-container" id="fase4-details-fun">
+                    <h4 class="text-lg font-semibold mb-2">Diversión y Relajación:</h4>
+                    <p class="text-gray-700"><strong>Entrenamiento cruzado:</strong> En esta fase, limita las actividades de raqueta a <strong>1 sesión muy suave por semana</strong>, para evitar la fatiga y priorizar tu preparación para la maratón. </p>
+                    <p class="text-gray-700 mt-4"><strong>Dieta y Alcohol:</strong> Este es el tramo final de tu preparación. El alcohol puede afectar tu rendimiento, así que lo ideal es evitarlo por completo en las últimas 4-6 semanas. En cuanto a las comidas, mantén un plan estricto para la carga de carbohidratos, y evita comidas libres en las semanas previas a la carrera.</p>
+                    <p class="text-gray-700 mt-4"><strong>Sueño:</strong> El descanso es tu mejor aliado. Asegúrate de dormir 7-8 horas. Si un día no logras dormir las horas completas, no te preocupes, pero procura compensarlo los días siguientes. La consistencia es clave.</p>
+                </div>
+            </section>
+
+            <!-- Sección de la Maratón -->
+            <section id="fase5" class="card">
+                <div onclick="toggleDetails('fase5-details')">
+                    <h2 class="text-2xl sm:text-3xl text-center mb-2 text-sky-700">Fase 5: Día de la Maratón</h2>
+                    <p class="mb-4 text-center text-gray-600">
+                        <span class="date-container">
+                            <i class="fas fa-calendar-alt"></i>
+                            8 de febrero de 2026
+                        </span>
+                    </p>
+                </div>
+                <div class="flex justify-center space-x-4 mt-4">
+                    <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase5-details-food')">
+                        <i class="fas fa-carrot text-xl"></i>
+                    </button>
+                    <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase5-details-sleep')">
+                        <i class="fas fa-bed text-xl"></i>
+                    </button>
+                    <button class="icon-btn" onclick="event.stopPropagation(); toggleSpecific('fase5-details-fun')">
+                        <i class="fas fa-gamepad text-xl"></i>
+                    </button>
+                </div>
+                <div class="details-container" id="fase5-details">
+                    <h3 class="text-xl font-semibold mb-2">Plan para el Gran Día:</h3>
+                </div>
+                <div class="details-container" id="fase5-details-food">
+                    <h4 class="text-lg font-semibold mb-2">Nutrición:</h4>
+                    <p class="text-gray-700"><strong>Carga de carbohidratos:</strong> En las 48 horas previas, aumenta tu consumo de carbohidratos (pasta, arroz, patatas). <br><strong>Desayuno:</strong> Un desayuno ligero con carbohidratos de fácil digestión, como <strong>pan con mermelada y un huevo</strong> o <strong>una arepa con aguacate</strong>, 2-3 horas antes de la carrera.</p>
+                </div>
+                <div class="details-container" id="fase5-details-sleep">
+                    <h4 class="text-lg font-semibold mb-2">Recuperación y Sueño:</h4>
+                    <p class="text-gray-700"><strong>Sueño:</strong> Asegúrate de dormir 8-9 horas en las noches previas a la carrera. <br><strong>Hidratación:</strong> Bebe mucha agua y bebidas isotónicas en los días previos para estar bien hidratado.</p>
+                </div>
+                 <div class="details-container" id="fase5-details-fun">
+                    <h4 class="text-lg font-semibold mb-2">Diversión y Relajación:</h4>
+                    <p class="text-gray-700"><strong>Tapering:</strong> En esta fase, tu única "diversión" debe ser el descanso. Evita cualquier tipo de deporte de raqueta o actividad que pueda causarte estrés o fatiga muscular.</p>
+                    <p class="text-gray-700 mt-4"><strong>Dieta y Alcohol:</strong> Cero alcohol. Tu cuerpo necesita la máxima energía y preparación para el gran día. No hay comidas libres en este punto; sigue tu plan de carga de carbohidratos para llegar a la carrera con los tanques llenos. </p>
+                    <p class="text-gray-700 mt-4"><strong>Sueño:</strong> Lo más importante. Prioriza el descanso por encima de todo. Un buen sueño la noche antes de la carrera es el secreto de un buen rendimiento.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center text-gray-500 text-sm mt-8">
+            <p>&copy; 2025 Mi Plan de Maratón. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleDetails(id) {
+            const element = document.getElementById(id);
+            const isVisible = element.classList.toggle('show');
+            
+            document.querySelectorAll('.details-container.show').forEach(el => {
+                const isFoodOrSleepOrStrengthOrRunning = el.id.endsWith('-food') || el.id.endsWith('-sleep') || el.id.endsWith('-strength') || el.id.endsWith('-running') || el.id.endsWith('-fun');
+                if (el.id !== id && !isFoodOrSleepOrStrengthOrRunning) {
+                    el.classList.remove('show');
+                }
+            });
+
+            if (isVisible) {
+                const parentCard = element.closest('.card');
+                parentCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+        
+        function toggleSpecific(id) {
+            const element = document.getElementById(id);
+            const parentCard = element.closest('.card');
+            if (!parentCard) {
+                console.error('No parent card found for element with id:', id);
+                return;
+            }
+
+            const isMainDetail = id.endsWith('-running') || id.endsWith('-strength') || id.endsWith('-food') || id.endsWith('-sleep') || id.endsWith('-fun');
+
+            if (isMainDetail) {
+                const isVisible = element.classList.toggle('show');
+                parentCard.querySelectorAll('.details-container').forEach(el => {
+                    const elId = el.id;
+                    if (elId !== id && (elId.endsWith('-running') || elId.endsWith('-strength') || elId.endsWith('-food') || elId.endsWith('-sleep') || elId.endsWith('-fun'))) {
+                        el.classList.remove('show');
+                    }
+                });
+            } else {
+                const parentFoodContainer = parentCard.querySelector('.details-container[id$="-food"]');
+                if (parentFoodContainer) {
+                    parentFoodContainer.classList.add('show');
+                    const isVisible = element.classList.toggle('show');
+
+                    parentFoodContainer.querySelectorAll('.sub-details-container').forEach(el => {
+                        if (el.id !== id) {
+                            el.classList.remove('show');
+                        }
+                    });
+                }
+            }
+        
+            if (element.classList.contains('show')) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+    </script>
+</body>
+</html>
